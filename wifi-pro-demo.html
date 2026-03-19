@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vedacious All-in-One Chapati Restaurant - Free WiFi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: white;
+      text-align: center;
+    }
+
+    .header {
+      padding: 20px;
+    }
+
+    .header img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-bottom: 3px solid orange;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .box {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    select, button {
+      width: 90%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .share {
+      background: green;
+      color: white;
+    }
+
+    .unlock {
+      background: orange;
+      color: black;
+      display: none;
+    }
+
+    .loading {
+      display: none;
+      margin-top: 15px;
+      color: #00ffcc;
+    }
+
+    .success {
+      display: none;
+      margin-top: 20px;
+      background: #002f1f;
+      padding: 15px;
+      border-radius: 10px;
+      color: #00ffcc;
+    }
+
+    .timer {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="header">
+  <!-- 🔥 Replace restaurant.jpg with your actual image -->
+  <img src="restaurant.jpg" alt="Restaurant Image">
+</div>
+
+<div class="container">
+
+  <h2>🍽️ Welcome to Vedacious's All-in-One Chapati Restaurant</h2>
+  <p>Connect to FREE WiFi (40 Minutes)</p>
+
+  <div class="box">
+
+    <p>Select your order:</p>
+
+    <select id="food">
+      <option>Chapati</option>
+      <option>Chapati + Drink</option>
+      <option>Full Combo</option>
+    </select>
+
+    <button class="share" onclick="share()">📲 Share to Continue</button>
+
+    <div class="loading" id="loading">⏳ Verifying your action...</div>
+
+    <button class="unlock" id="unlockBtn" onclick="unlock()">🔓 Unlock Internet</button>
+
+    <div class="success" id="successBox">
+      🎉 <b>Congratulations!</b><br><br>
+      You have unlocked internet access.<br>
+      Enjoy 40 minutes of free WiFi.<br><br>
+      Thank you for visiting Vedacious 🙌
+      <div class="timer" id="timer"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function share() {
+  let food = document.getElementById("food").value;
+
+  // ✅ WhatsApp share message with correct restaurant name
+  let msg = `🔥 I'm enjoying ${food} at Vedacious's All-in-One Chapati Restaurant! Come through!`;
+
+  // Open WhatsApp via web link (GitHub Pages will launch native app)
+  let link = "https://wa.me/?text=" + encodeURIComponent(msg);
+
+  window.open(link, "_blank");
+
+  document.getElementById("loading").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("loading").innerHTML = "✅ Share verified";
+    document.getElementById("unlockBtn").style.display = "block";
+  }, 3000);
+}
+
+function unlock() {
+  document.getElementById("successBox").style.display = "block";
+
+  let timeLeft = 40 * 60;
+  let timerDisplay = document.getElementById("timer");
+
+  let timer = setInterval(() => {
+    let m = Math.floor(timeLeft / 60);
+    let s = timeLeft % 60;
+
+    timerDisplay.innerHTML = `⏳ Time left: ${m}:${s < 10 ? '0' : ''}${s}`;
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+      clearInterval(timer);
+      timerDisplay.innerHTML = "❌ Session expired";
+    }
+
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
